@@ -1,0 +1,30 @@
+<idea-plugin>
+    <id>io.remotex.xjet.intellij</id>
+    <name>xJet</name>
+    <vendor email="contact@remotex.io" url="https://github.com/remotex-labs/xJet">remotex-labs</vendor>
+
+    <description><![CDATA[
+        Run <a href="https://github.com/remotex-labs/xJet">xJet</a> tests from WebStorm / IntelliJ IDEA Ultimate.
+        <ul>
+          <li>Gutter icons next to <code>describe</code> / <code>test</code> / <code>it</code></li>
+          <li>Live test tree with pass/fail/duration and click-to-source on failures</li>
+          <li>Run, debug, watch &mdash; per project, per file, per test</li>
+        </ul>
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>JavaScript</depends>
+    <depends>NodeJS</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <configurationType implementation="io.remotex.xjet.run.XJetConfigurationType"/>
+        <runConfigurationProducer
+                implementation="io.remotex.xjet.run.XJetRunConfigurationProducer"/>
+        <runLineMarkerContributor
+                language="JavaScript"
+                implementationClass="io.remotex.xjet.gutter.XJetRunLineMarkerContributor"/>
+        <runLineMarkerContributor
+                language="TypeScript"
+                implementationClass="io.remotex.xjet.gutter.XJetRunLineMarkerContributor"/>
+    </extensions>
+</idea-plugin>
